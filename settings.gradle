@@ -1,0 +1,30 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { setUrl("https://maven.aliyun.com/repository/central") }
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "mvvm-rx-demo"
+
+// Rx 教学演示项目：纯 RxJava 轨，不发布 Maven，业务源码不写协程
+include ':rx-base'        // 基础契约（RequestUi/AppError/RequestOptions）+ 下载 Rx 轨 + 极简加载框
+include ':rx-network'     // 网络 + 分页 Rx 轨
+include ':rx-db'          // Room DB Rx 轨 + 自定义注解处理器
+include ':room-processor' // @RoomObservedEntity KSP 处理器（JVM 模块）
+include ':app'            // 演示：网络 / 分页 / DB / 下载四页

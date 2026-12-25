@@ -1,0 +1,1 @@
+# rx-network consumer rules
